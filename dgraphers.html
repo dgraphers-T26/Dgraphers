@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>D GRAPHERS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+}
+
+/* Header */
+header {
+    background: transparent;
+    padding: 20px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+/* Navbar */
+nav {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: #ccc;
+    margin: 0 20px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+/* Hero */
+.hero {
+    height: 40vh;
+    position: relative;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(60%);
+}
+
+/* Hero text overlay */
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    letter-spacing: 5px;
+}
+
+.hero-text p {
+    color: #ccc;
+}
+
+/* Section */
+.section {
+    padding: 60px 40px;
+}
+
+/* Catalog Cards */
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    position: relative;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card:hover img {
+    transform: scale(1.2);
+}
+
+/* Overlay text */
+.card-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    text-align: left;
+    font-size: 18px;
+}
+
+/* Gallery */
+.gallery-section {
+    display: none;
+    padding: 50px;
+}
+
+.gallery {
+    column-count: 3;
+    column-gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    background: rgba(0,0,0,0.95);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+/* Instagram button */
+.insta-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#f09433,#dc2743,#bc1888);
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #000;
+    color: #777;
+}
+</style>
+<script>
+function showGallery(id) {
+    document.querySelectorAll('.gallery-section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    window.scrollTo(0, document.getElementById(id).offsetTop);
+}
+
+function openPopup(src) {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popup-img").src = src;
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</head>
+
+<body>
+
+<header>D GRAPHERS</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <img src="members.png" alt="Team D Graphers" class="hero-img">
+</div>
+
+<!-- Catalog -->
+<div class="section" id="catalog">
+    <h2>Our Events</h2>
+    <div class="catalog">
+        <div class="card" onclick="showGallery('baby')">Baby Shoot</div>
+        <div class="card" onclick="showGallery('shower')">Baby Shower</div>
+        <div class="card" onclick="showGallery('birthday')">Birthday Parties</div>
+        <div class="card" onclick="showGallery('couple')">Couple Photoshoot</div>
+        <div class="card" onclick="showGallery('ad')">Ad Shoots</div>
+        <div class="card" onclick="showGallery('family')">Family Photoshoots</div>
+    </div>
+</div>
+
+<!-- Baby Shoot -->
+<div class="gallery-section" id="baby">
+    <h2>Baby Shoot</h2>
+    <div class="gallery">
+        <img src="babyshoot.jpg" onclick="openPopup(this.src)">
+    </div>
+</div>
+
+<!-- Baby Shower -->
+<div class="gallery-section" id="shower">
+    <h2>Baby Shower</h2>
+    <div class="gallery">
+        <img src="babyshower.jpg" onclick="openPopup(this.src)">
+        </div>
+</div>
+
+<!-- Birthday -->
+<div class="gallery-section" id="birthday">
+    <h2>Birthday Parties</h2>
+    <div class="gallery">
+        <img src="birthdayparties.jpg" onclick="openPopup(this.src)">
+        </div>
+</div>
+
+<!-- Couple -->
+<div class="gallery-section" id="couple">
+    <h2>Couple Photoshoot</h2>
+    <div class="gallery">
+        <img src="couplephotoshoots.jpg" onclick="openPopup(this.src)">
+        </div>
+</div>
+
+<!-- Ad Shoots -->
+<div class="gallery-section" id="ad">
+    <h2>Ad Shoots</h2>
+    <div class="gallery">
+        <img src="adshoots.jpg" onclick="openPopup(this.src)">
+        </div>
+</div>
+
+<!-- Family -->
+<div class="gallery-section" id="family">
+    <h2>Family Photoshoots</h2>
+    <div class="gallery">
+        <img src="familyshoots.jpg" onclick="openPopup(this.src)">
+        </div>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup" onclick="closePopup()">
+    <img id="popup-img">
+</div>
+
+<!-- Contact -->
+<div class="section" id="contact">
+    <h2>Contact Us</h2>
+    
+    <p><strong>Founder:</strong> IreneDSamAndteam</p>
+    <p><strong>Phone:</strong> 7200453535</p>
+
+    <p>
+        <strong>Instagram:</strong><br><br>
+        <a href="https://www.instagram.com/d_graphers26/" target="_blank" class="insta-btn">
+            Visit Our Instagram Page 📸
+        </a>
+    </p>
+</div>
+<footer>
+    © 2026 D GRAPHERS | All Rights Reserved
+</footer>
+
+</body>
+</html>
